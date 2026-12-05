@@ -35,12 +35,12 @@ Agreed with the user on 2026-12-03, after several rounds of clickable mockups. R
 
 One library, in the ComfyUI Desktop output folder:
 
-- **Root:** `C:\Users\birch\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output`. The owner is moving from StabilityMatrix to ComfyUI Desktop, and this folder was empty on 2026-12-03.
+- **Root:** `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared\output` by default. The owner is moving from StabilityMatrix to ComfyUI Desktop, and this folder was empty on 2026-12-03.
 - **New renders:** **Bubba Save Image** saves them to `YYYY-MM\DD\<name>_00001_.png` by default. Its new `folder_layout` input defaults to `date`, and `<name>` is the last part of the workflow's existing `save_prefix`, so existing workflows switch with no edits. The metadata's `save_prefix` records the dated path (for example `2026-12/03/Simple`). Setting `folder_layout = save_prefix` restores the old behaviour. (Done in Bubba Nodes on 2026-12-03, uncommitted in that repo.)
 - **Other save nodes** (stock Save Image and the like) don't use the date layout and save wherever their own prefix says. Darkroom still shows those files: under Latest and search like everything else, and in the folder tree as whatever folder they're in.
 - **Favorites:** `favorites\YYYY-MM\DD\<name>.png`. The date mirrors the image's original folder, because ComfyUI reuses names like `scene_00001_.png` in every day folder and a flat folder would collide.
 
-Darkroom has a single root. Its folder tree is just the calendar plus `favorites`.
+Darkroom has a single root. Its folder tree is just the calendar plus `favorites`. First launch and Settings pick or change that one folder; there is no list of several (decided 2026-12-05, see Open questions).
 
 ### One-time migration (separate script, not part of Darkroom)
 
@@ -135,11 +135,11 @@ Actions work on the whole selection when several images are selected (Ctrl/Shift
 
 ### First launch
 
-"Where do your images live?" The app looks for the ComfyUI Desktop output folder (and ComfyUI/StabilityMatrix outputs) on its own and lists what it found, with path and image count, as checkboxes. **Add another folder** opens the Windows folder picker. **Start viewing** needs at least one folder ticked, and says so inline. No JSON editing.
+"Where do your images live?" Shown when no library folder has been chosen yet. The app looks for the ComfyUI Desktop output folder (and ComfyUI/StabilityMatrix outputs) on its own and lists what it found, with path and image count, as choices; one folder is picked, the ComfyUI Desktop output folder first when it exists. **Browse…** opens the Windows folder picker for any other folder. **Start viewing** needs a folder picked, and says so inline. No JSON editing.
 
 ### Settings (own window, 4 pages)
 
-- **Folders:** list with Remove (hides only, never touches disk) and Add folder.
+- **Folder:** the library folder, with **Change…** (Windows folder picker). Changing it never touches files on disk; the index rebuilds for the new folder.
 - **Viewing:** thumbnail size, open to (Latest / last folder), show prompt in big view, check for updates.
 - **Duplicates:** near-match strictness slider, prefer keeping images with prompt data.
 - **About:** version, thumbnail cache size + Clear, settings file location.
@@ -188,4 +188,5 @@ None of these come back unless the owner asks.
 
 ## Open questions
 
+- ~~One library folder or several?~~ Decided 2026-12-05: one. First launch and Settings had assumed several (checkboxes, Add/Remove), which contradicted "single root" above. The code assumes one root everywhere (index, watcher, favorites, folder tree, Move to), and several would have roughly doubled phase 4.
 - ~~New repo or branch?~~ Decided 2026-12-03: its own repo at `F:\Dev\Apps\darkroom`, so the old app keeps working. The target moved from .NET 9 (out of support since Nov 2026) to .NET 11 at the owner's choice.
