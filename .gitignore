@@ -58,3 +58,6 @@ node_modules/
 settings.json
 frontend/*.csv
 QA_COMPREHENSIVE_REVIEW_2026_05_12.md
+
+# One-time migration run logs (local undo data, lists private file paths)
+tools/migration-*/
