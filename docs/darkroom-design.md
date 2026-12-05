@@ -124,6 +124,8 @@ Actions work on the whole selection when several images are selected (Ctrl/Shift
   - **One at a time:** "Group X of Y", the group's images large, each tagged Keep or Recycle, with resolution, size and whether it has prompt data. Click to change the keeper. **Enter** keeps one and recycles the rest, **S** skips.
 - **Suggested keeper:** favorite first, then has prompt data, then highest resolution, then largest file.
 - A running "N recycled · X MB freed" count. The done state reminds you that the Recycle Bin can restore files.
+- **Ctrl+Z** in the Duplicates window undoes the last action as a whole: all of a **Recycle all suggested** batch, or one group's Enter (decided 2026-12-05).
+- **Near matches are never part of Recycle all suggested.** They can be intentional variations (same seed, different CFG or LoRA weight), so they are only reviewed and recycled one group at a time. Recycle all only touches groups whose images are pixel-for-pixel identical. The near-match strictness defaults to tight (decided 2026-12-05).
 
 ### Tools → Stats (own window)
 
