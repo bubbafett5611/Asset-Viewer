@@ -91,6 +91,7 @@ Three columns.
 - **OR** between terms: `bubba OR bernese`.
 - `model:pony`, `lora:detail`, `seed:12345`.
 - `is:fav` (lives in the favorites folder) and `-is:fav`.
+- `has:prompt` and `-has:prompt` (has / has no prompt data). Added in phase 6 for Stats' "no prompt data".
 - Search scope is the current sidebar selection (Latest = everything).
 - Empty results say what to try ("Try fewer words, or OR between them").
 - **No tagger.** Searches only use the text stored in the PNG. Revisit only if pinned searches turn out to miss images.
@@ -134,6 +135,17 @@ Actions work on the whole selection when several images are selected (Ctrl/Shift
 - Renders per day (bar chart).
 - Top models and top LoRAs (bar lists).
 - Disk use by month (the folders are dates now).
+
+Built 2026-12-05 (phase 6). Decisions made while building, for the owner to confirm:
+
+- **Dates come from each file's modified time** (local time), not from the folder name. That is the date the migration and Bubba Save Image put in the folder name anyway, and it also places files that sit outside the date folders. The index already stores it, so Stats never re-reads files. Creation time isn't used: copies and moves reset it.
+- **"No prompt data"** means no positive or negative prompt was found (the index's `has_prompt`, same as the info panel's "no prompt data"). Clicking it closes Stats and runs a new search term, **`-has:prompt`**, in Latest; **`has:prompt`** finds the opposite. The search has no date term, so the grid shows every such image even when the range is Last 30 days (the tooltip says "every image").
+- **Last 30 days** = today and the 29 days before it. **All time** runs from the oldest image to today. Days and months with nothing still get an empty slot, so quiet spells show.
+- **Busiest day:** most images in a day; a tie goes to the later day.
+- **Charts are drawn by hand** (WPF shapes on a Canvas, no chart library): one blue for every bar, a lighter blue on hover with a tooltip giving the exact numbers, faint gridlines at the top value and half of it, labels thinned so they don't collide.
+- **Top models / LoRAs: top 10 each.** Names are counted without folder or file extension (`SDXL\pony.safetensors` = `pony`) and ignoring case; an image counts once per LoRA.
+- **Export CSV** (a guess at what's useful): one file, one row per day of the picked range, columns `date,images,bytes` (ISO date, plain byte count). No model or month sections.
+- Images the background indexing hasn't read yet aren't in the index, so they aren't counted; the window says how many.
 
 ### First launch
 
