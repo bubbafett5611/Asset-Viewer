@@ -158,6 +158,16 @@ Built 2026-12-05 (phase 6). Decisions made while building, for the owner to conf
 - **Duplicates:** near-match strictness slider, prefer keeping images with prompt data.
 - **About:** version, thumbnail cache size + Clear, settings file location.
 
+### Packaging and updates
+
+Decided 2026-12-05 (phase 7):
+
+- **One self-contained `Darkroom.exe`** for 64-bit Windows (about 68 MB), built by a publish profile (`win-x64`). It unpacks itself to `%TEMP%\.net\Darkroom\` on the first run of each version and runs from there. This is needed on .NET 11: WPF's DirectWriteForwarder.dll can't load from inside the bundle (the exe died at startup with BadImageFormatException). Later runs reuse the unpacked files. No installer.
+- **GitHub repo `bubbafett5611/darkroom`, public, default branch `main`** (renamed from `master`; name and visibility awaiting the owner's confirmation, repo not created yet). Public, because the update check reads releases without a token, and GitHub hides a private repo's releases.
+- **Release workflow:** pushing a tag `vX.Y.Z` runs the tests, builds the exe and publishes a GitHub release with it attached and generated notes. The run stops if the tag doesn't match `<Version>` in the csproj. Run by hand from the Actions tab, it only builds the exe as a run artifact.
+- **Update check:** once per launch, 5 seconds after the window opens, Darkroom asks GitHub for the newest release (drafts and pre-releases are skipped) and compares its tag with its own version as numbers. A newer one shows **Update available: X.Y.Z** at the bottom of the sidebar, which opens the release page. Nothing is downloaded or installed (a guess: replacing a running exe adds an updater for little gain). Offline or any other failure means no notice and no error. Settings → Viewing → Check for updates turns it off (on by default; takes effect next launch).
+- **Versions:** `0.<phase>.x` while building; the first tagged release is `v0.7.0`, a trial run of the workflow and the update check. `1.0.0` comes once the packaged exe has been used for a while.
+
 ## Keyboard
 
 | Key | Does |
@@ -198,7 +208,7 @@ None of these come back unless the owner asks.
 4. **First launch and Settings.**
 5. **Duplicates** (perceptual hash for near matches).
 6. **Stats.**
-7. **Packaging:** single-file exe, GitHub release workflow, update check.
+7. **Packaging:** single-file exe, GitHub release workflow, update check. See [Packaging and updates](#packaging-and-updates).
 
 ## Open questions
 
